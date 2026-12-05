@@ -1,0 +1,17 @@
+name: Temporary source archive transfer
+on:
+  push:
+    paths:
+      - '.github/workflows/transfer-source.yml'
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jhonnie-beer-source-archive
+          path: Jhonnie-Beer-3.2.7-Reconstruido.zip
+          if-no-files-found: error
+          retention-days: 1
